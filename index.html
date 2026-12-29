@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Human Data QA &amp; Escalation Blueprint — Victoria Pirillo</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    html { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; scroll-behavior: smooth; }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #4f46e5;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #4f46e5;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+    .fade-swap { transition: opacity 0.18s ease, transform 0.18s ease; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-900 text-xs font-bold text-white tracking-tight">VP</div>
+        <div class="truncate">
+          <div class="text-sm font-semibold text-slate-900 truncate">Victoria Pirillo</div>
+          <div class="hidden text-xs text-slate-500 sm:block">Human Data &amp; QA Operations</div>
+        </div>
+      </div>
+      <nav class="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm font-medium">
+        <a href="#simulator" class="rounded-md px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">Simulator</a>
+        <a href="#ticket" class="rounded-md px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">Escalation Ticket</a>
+        <a href="#principles" class="hidden sm:inline-block rounded-md px-2.5 py-1.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">Principles</a>
+        <a href="https://www.linkedin.com/in/victoriapirillo/" target="_blank" rel="noopener noreferrer" class="ml-1 rounded-md bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700 transition">LinkedIn</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+      <div class="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+        <span class="h-1.5 w-1.5 rounded-full bg-indigo-600"></span>
+        Public Systems-Design Showcase · Illustrative &amp; NDA-Safe
+      </div>
+      <h1 class="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+        Scaling Human Data Quality: From 10 to 100 Annotators
+      </h1>
+      <p class="mt-3 max-w-2xl text-base text-slate-600 leading-relaxed">
+        An interactive look at where AI annotation workflows break as headcount grows—and how structured QA gates, calibration loops, and engineer-ready defect tickets protect quality without killing throughput.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3 text-xs font-medium text-slate-600">
+        <span class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5">Zero proprietary rubrics</span>
+        <span class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5">No confidential client data</span>
+        <span class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5">Fictional multimodal example</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:px-6 sm:py-12">
+
+    <!-- SECTION 1: 10 -> 100 SCALING SIMULATOR -->
+    <section id="simulator" class="scroll-mt-20">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Interactive Architecture Model</p>
+          <h2 class="mt-1 text-2xl font-bold tracking-tight text-slate-900">1. The 10 → 100 Annotators Scaling Simulator</h2>
+        </div>
+        <p class="text-sm text-slate-500">Slide or tap a team size to inspect bottlenecks and structural fixes.</p>
+      </div>
+
+      <!-- Slider Card -->
+      <div class="mt-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div class="text-xs font-medium text-slate-500 uppercase tracking-wide">Active Annotator Team Size</div>
+            <div class="mt-1 flex items-baseline gap-2">
+              <span id="teamSizeValue" class="text-3xl font-bold text-slate-900">10</span>
+              <span class="text-sm font-medium text-slate-500">annotators</span>
+              <span id="tierBadge" class="ml-2 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 border border-emerald-200">Stage 1 · Pilot Pod</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Team size presets">
+            <button type="button" data-tier="0" class="tier-btn rounded-lg border px-3 py-1.5 text-xs font-semibold transition">10</button>
+            <button type="button" data-tier="1" class="tier-btn rounded-lg border px-3 py-1.5 text-xs font-semibold transition">25</button>
+            <button type="button" data-tier="2" class="tier-btn rounded-lg border px-3 py-1.5 text-xs font-semibold transition">50</button>
+            <button type="button" data-tier="3" class="tier-btn rounded-lg border px-3 py-1.5 text-xs font-semibold transition">100</button>
+          </div>
+        </div>
+
+        <div class="mt-5">
+          <input id="tierSlider" type="range" min="0" max="3" step="1" value="0" aria-label="Select team size tier" class="h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200" />
+          <div class="mt-2 flex justify-between text-xs font-medium text-slate-400">
+            <span>10 (Pilot)</span>
+            <span>25 (Growth)</span>
+            <span>50 (Multi-Pod)</span>
+            <span>100 (Scaled Ops)</span>
+          </div>
+        </div>
+
+        <!-- 4-Stage Pipeline Health -->
+        <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" id="pipelineGrid"></div>
+
+        <!-- Breakpoint vs Structural Fix -->
+        <div class="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <div class="rounded-xl border border-rose-200 bg-rose-50/70 p-4 sm:p-5">
+            <div class="flex items-center gap-2 text-sm font-semibold text-rose-800">
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              What Breaks First at This Scale
+            </div>
+            <ul id="breaksList" class="mt-3 space-y-2 text-sm text-rose-900/90 leading-snug"></ul>
+          </div>
+
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5">
+            <div class="flex items-center gap-2 text-sm font-semibold text-emerald-800">
+              <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Structural Fix to Ship Next
+            </div>
+            <ul id="fixesList" class="mt-3 space-y-2 text-sm text-emerald-900/90 leading-snug"></ul>
+          </div>
+        </div>
+
+        <!-- Operating Model Focus Strip -->
+        <div class="mt-6 grid grid-cols-1 gap-3 border-t border-slate-100 pt-5 sm:grid-cols-2 lg:grid-cols-4" id="kpiStrip"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: BEFORE & AFTER ESCALATION TICKET -->
+    <section id="ticket" class="scroll-mt-20">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Cross-Functional Communication</p>
+          <h2 class="mt-1 text-2xl font-bold tracking-tight text-slate-900">2. Before &amp; After: Escalation Ticket Standard</h2>
+          <p class="mt-1 text-sm text-slate-600">A fictional multimodal product-photo edge case showing how structured triage saves engineering hours.</p>
+        </div>
+        <div class="inline-flex self-start rounded-lg border border-slate-200 bg-white p-1 text-xs font-semibold shadow-sm" role="tablist" aria-label="Ticket comparison view">
+          <button type="button" data-view="split" class="view-btn rounded-md px-3 py-1.5 transition">Side-by-Side</button>
+          <button type="button" data-view="before" class="view-btn rounded-md px-3 py-1.5 transition">Before</button>
+          <button type="button" data-view="after" class="view-btn rounded-md px-3 py-1.5 transition">After</button>
+        </div>
+      </div>
+
+      <div id="ticketContainer" class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <!-- BEFORE CARD -->
+        <div id="beforeCard" class="flex flex-col rounded-2xl border border-rose-200 bg-white shadow-sm overflow-hidden">
+          <div class="flex items-center justify-between border-b border-rose-100 bg-rose-50 px-5 py-3">
+            <div class="flex items-center gap-2">
+              <span class="rounded bg-rose-600 px-2 py-0.5 text-[11px] font-bold uppercase text-white">Before</span>
+              <span class="text-sm font-semibold text-rose-950">Ad-Hoc Slack Ping</span>
+            </div>
+            <span class="text-xs font-medium text-rose-700">High Triage Friction</span>
+          </div>
+          <div class="flex-1 p-5 sm:p-6">
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-sm text-slate-700 leading-relaxed">
+              <div class="mb-2 flex items-center gap-2 font-sans text-xs text-slate-500">
+                <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-slate-300 text-[10px] font-bold text-slate-700">A</span>
+                <span class="font-semibold text-slate-700">annotator_14</span>
+                <span>2:14 PM</span>
+              </div>
+              "hey this handbag photo label looks kinda wrong, can someone check? maybe it's the lighting or the rubric idk. a few of us picked different colors"
+            </div>
+
+            <div class="mt-5">
+              <div class="text-xs font-semibold uppercase tracking-wide text-slate-400">Why this slows the team down</div>
+              <ul class="mt-2.5 space-y-2 text-sm text-slate-600">
+                <li class="flex gap-2"><span class="text-rose-500 font-bold">×</span> No sample ID, batch name, or severity level—leads have to hunt for the item.</li>
+                <li class="flex gap-2"><span class="text-rose-500 font-bold">×</span> Mixes worker error with potential guideline ambiguity.</li>
+                <li class="flex gap-2"><span class="text-rose-500 font-bold">×</span> Decisions vanish in chat scrollback instead of updating the calibration log.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- AFTER CARD -->
+        <div id="afterCard" class="flex flex-col rounded-2xl border border-indigo-200 bg-white shadow-sm overflow-hidden">
+          <div class="flex items-center justify-between border-b border-indigo-100 bg-indigo-50 px-5 py-3">
+            <div class="flex items-center gap-2">
+              <span class="rounded bg-indigo-600 px-2 py-0.5 text-[11px] font-bold uppercase text-white">After</span>
+              <span class="text-sm font-semibold text-indigo-950">Engineer-Ready Defect Ticket</span>
+            </div>
+            <button type="button" id="copyTicketBtn" class="inline-flex items-center gap-1.5 rounded-md border border-indigo-200 bg-white px-2.5 py-1 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 transition">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy Template
+            </button>
+          </div>
+          <div class="flex-1 p-5 sm:p-6">
+            <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
+              <span class="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-amber-800">SEV-2 · Systematic Ambiguity</span>
+              <span class="rounded-full border border-slate-200 bg-slate-100 px-2.5 py-0.5 text-slate-700">Multimodal · Attribute Tagging</span>
+              <span class="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-indigo-700">Fictional Sample #DEMO-042</span>
+            </div>
+
+            <dl class="mt-4 divide-y divide-slate-100 rounded-xl border border-slate-200 bg-slate-50/60 text-sm">
+              <div class="grid grid-cols-1 gap-1 px-4 py-2.5 sm:grid-cols-3">
+                <dt class="font-semibold text-slate-700">Issue Summary</dt>
+                <dd class="text-slate-600 sm:col-span-2">Warm studio lighting causes split labels between <span class="font-medium text-slate-800">Camel</span> and <span class="font-medium text-slate-800">Cognac</span> on leather product photos.</dd>
+              </div>
+              <div class="grid grid-cols-1 gap-1 px-4 py-2.5 sm:grid-cols-3">
+                <dt class="font-semibold text-slate-700">Root Cause Class</dt>
+                <dd class="text-slate-600 sm:col-span-2">Rubric gap — no tie-breaker rule for lighting-skewed neutral tones.</dd>
+              </div>
+              <div class="grid grid-cols-1 gap-1 px-4 py-2.5 sm:grid-cols-3">
+                <dt class="font-semibold text-slate-700">Observed Impact</dt>
+                <dd class="text-slate-600 sm:col-span-2">Repeated disagreement during peer QC spot-check; triggers unnecessary rework.</dd>
+              </div>
+              <div class="grid grid-cols-1 gap-1 px-4 py-2.5 sm:grid-cols-3">
+                <dt class="font-semibold text-slate-700">Proposed Fix</dt>
+                <dd class="text-slate-600 sm:col-span-2">Add reference swatch tie-breaker or <span class="font-medium text-slate-800">Lighting-Uncertain</span> flag; push 1-line note to weekly calibration log.</dd>
+              </div>
+              <div class="grid grid-cols-1 gap-1 px-4 py-2.5 sm:grid-cols-3">
+                <dt class="font-semibold text-slate-700">Owner &amp; Next Step</dt>
+                <dd class="text-slate-600 sm:col-span-2">Rubric Lead → confirm color-hierarchy rule before next batch release.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <!-- Impact Strip -->
+      <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm">
+          <div class="font-semibold text-slate-900">Faster Triage</div>
+          <p class="mt-0.5 text-xs text-slate-600">Leads verify the issue on first read without digging through threads.</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm">
+          <div class="font-semibold text-slate-900">Blame-Free Clarity</div>
+          <p class="mt-0.5 text-xs text-slate-600">Cleanly separates rubric ambiguity from individual annotator errors.</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm">
+          <div class="font-semibold text-slate-900">Reusable History</div>
+          <p class="mt-0.5 text-xs text-slate-600">Feeds future onboarding, edge-case guides, and calibration reviews.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: DESIGN PRINCIPLES -->
+    <section id="principles" class="scroll-mt-20">
+      <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Operating Philosophy</p>
+      <h2 class="mt-1 text-2xl font-bold tracking-tight text-slate-900">3. Three Principles Behind This Blueprint</h2>
+      <div class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">01 · Gatekeeping</div>
+          <h3 class="mt-1.5 text-base font-semibold text-slate-900">Prevent errors upstream</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">Just like approving high-stakes client orders before release, a light pre-production check catches broken instructions before dozens of annotators repeat them.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">02 · Calibration</div>
+          <h3 class="mt-1.5 text-base font-semibold text-slate-900">Measure health, not just speed</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">Raw tasks/hour hides rework. Tracking first-pass yield, rubric-conflict rates, and escalation turnaround exposes whether quality is actually holding steady.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">03 · Clarity</div>
+          <h3 class="mt-1.5 text-base font-semibold text-slate-900">Bridge ops and engineering</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">Structured tickets turn vague quality complaints into prioritized decisions, closing the feedback loop between annotators, reviewers, and researchers.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <div>Built by <span class="font-semibold text-slate-700">Victoria Pirillo</span> · High-level systems showcase (no confidential client data or proprietary rubrics).</div>
+      <div class="flex flex-wrap gap-4 font-medium">
+        <a href="https://victoriajpirillo.github.io/Healthcare-AI-Strategy-Framework/" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 transition">Healthcare AI Strategy Framework</a>
+        <a href="https://victoriajpirillo.github.io/cardio-cpt-updates/" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 transition">Cardiology CPT Updates</a>
+        <a href="https://www.linkedin.com/in/victoriapirillo/" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 transition">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-3 rounded-lg bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white opacity-0 shadow-lg transition-all duration-200">
+    Defect ticket template copied to clipboard
+  </div>
+
+  <script>
+    const TIERS = [
+      {
+        size: 10,
+        badge: 'Stage 1 · Pilot Pod',
+        badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        stages: [
+          { name: '1. Intake & Scoping', status: 'Healthy', tone: 'emerald', note: 'Direct alignment with project lead; ambiguity spotted quickly.' },
+          { name: '2. QA Gate', status: 'Healthy', tone: 'emerald', note: 'Full or high-percentage review is realistic at pilot volume.' },
+          { name: '3. Escalation', status: 'Healthy', tone: 'emerald', note: 'Fast peer feedback keeps edge cases moving without heavy tooling.' },
+          { name: '4. KPI Loop', status: 'Early', tone: 'sky', note: 'Simple spreadsheet tracking catches initial defect clusters.' }
+        ],
+        breaks: [
+          'Unwritten edge-case rulings live in people’s heads instead of a shared log.',
+          'Early throughput looks fine, masking small rubric ambiguities before scale.'
+        ],
+        fixes: [
+          'Stand up a single versioned guideline doc and lightweight edge-case changelog.',
+          'Capture baseline defect reasons right away (rubric gap vs. execution error).'
+        ],
+        kpis: [
+          { label: 'QA Sampling Model', value: 'High / Full Check' },
+          { label: 'Primary Bottleneck', value: 'Unclear Edge Cases' },
+          { label: 'Escalation Channel', value: 'Shared Sheet + Lead' },
+          { label: 'Calibration Cadence', value: 'Daily Quick Sync' }
+        ]
+      },
+      {
+        size: 25,
+        badge: 'Stage 2 · Growth Team',
+        badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
+        stages: [
+          { name: '1. Intake & Scoping', status: 'Strained', tone: 'amber', note: 'New hires ask repeat questions that already came up in week one.' },
+          { name: '2. QA Gate', status: 'Strained', tone: 'amber', note: 'One reviewer cannot inspect every single task without slowing output.' },
+          { name: '3. Escalation', status: 'At Risk', tone: 'rose', note: 'Ad-hoc chat pings begin burying urgent rubric conflicts.' },
+          { name: '4. KPI Loop', status: 'Healthy', tone: 'emerald', note: 'Enough volume exists to spot meaningful error trends by category.' }
+        ],
+        breaks: [
+          'Chat-based triage collapses: leads answer the same edge case differently across threads.',
+          'Senior annotators lose production time fielding informal peer questions.'
+        ],
+        fixes: [
+          'Introduce structured defect tickets (severity, category, proposed fix) to replace loose pings.',
+          'Promote top performers into a dedicated QC reviewer layer with clear scope.'
+        ],
+        kpis: [
+          { label: 'QA Sampling Model', value: 'Targeted Spot-Checks' },
+          { label: 'Primary Bottleneck', value: 'Chat Triage Overload' },
+          { label: 'Escalation Channel', value: 'Structured Tickets' },
+          { label: 'Calibration Cadence', value: '2× Weekly Huddle' }
+        ]
+      },
+      {
+        size: 50,
+        badge: 'Stage 3 · Multi-Pod Ops',
+        badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
+        stages: [
+          { name: '1. Intake & Scoping', status: 'Strained', tone: 'amber', note: 'Batch variations multiply; missing pre-checks create sudden rework waves.' },
+          { name: '2. QA Gate', status: 'At Risk', tone: 'rose', note: '100% manual review stalls SLAs and builds costly approval backlogs.' },
+          { name: '3. Escalation', status: 'Healthy', tone: 'emerald', note: 'Dedicated ticketing keeps engineering handoffs organized and auditable.' },
+          { name: '4. KPI Loop', status: 'Strained', tone: 'amber', note: 'Averages hide pod-to-pod inconsistency unless segmented properly.' }
+        ],
+        breaks: [
+          'Manual 100% gatekeeping breaks turnaround SLAs and starves downstream teams.',
+          'Pod drift appears: two sub-teams interpret the same guideline differently.'
+        ],
+        fixes: [
+          'Shift to tiered/risk-based sampling (higher scrutiny on complex tasks and newer contributors).',
+          'Run cross-pod gold-set calibration to surface silent agreement drift early.'
+        ],
+        kpis: [
+          { label: 'QA Sampling Model', value: 'Risk-Based Tiers' },
+          { label: 'Primary Bottleneck', value: 'Review Queue Backlog' },
+          { label: 'Escalation Channel', value: 'Tiered SLA Queue' },
+          { label: 'Calibration Cadence', value: 'Weekly Cross-Pod' }
+        ]
+      },
+      {
+        size: 100,
+        badge: 'Stage 4 · Scaled Program',
+        badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        stages: [
+          { name: '1. Intake & Scoping', status: 'Healthy', tone: 'emerald', note: 'Pre-launch dry runs lock edge cases before full-fleet release.' },
+          { name: '2. QA Gate', status: 'Healthy', tone: 'emerald', note: 'Automated sanity checks handle basics; humans focus on judgment.' },
+          { name: '3. Escalation', status: 'Strained', tone: 'amber', note: 'Without strict deduplication, duplicate bug reports flood leads.' },
+          { name: '4. KPI Loop', status: 'Critical', tone: 'rose', note: 'Quality erosion goes unnoticed unless tracked by cohort, vendor, and rubric version.' }
+        ],
+        breaks: [
+          'Vanity speed metrics reward rushed labeling while silently driving downstream rework.',
+          'Duplicate escalations and stale guidelines fragment truth across vendors or shifts.'
+        ],
+        fixes: [
+          'Publish one source-of-truth dashboard separating throughput, first-pass yield, and rubric-conflict rates.',
+          'Pair periodic reviewer-of-reviewer audits with automated pre-checks and versioned change memos.'
+        ],
+        kpis: [
+          { label: 'QA Sampling Model', value: 'Hybrid Auto + Audit' },
+          { label: 'Primary Bottleneck', value: 'Systemic Drift' },
+          { label: 'Escalation Channel', value: 'Deduplicated Intake' },
+          { label: 'Calibration Cadence', value: 'Ongoing Cohort Audits' }
+        ]
+      }
+    ];
+
+    const TONE_MAP = {
+      emerald: 'border-emerald-200 bg-emerald-50 text-emerald-700',
+      sky: 'border-sky-200 bg-sky-50 text-sky-700',
+      amber: 'border-amber-200 bg-amber-50 text-amber-800',
+      rose: 'border-rose-200 bg-rose-50 text-rose-700'
+    };
+
+    const DOT_MAP = {
+      emerald: 'bg-emerald-500',
+      sky: 'bg-sky-500',
+      amber: 'bg-amber-500',
+      rose: 'bg-rose-500'
+    };
+
+    function renderTier(index) {
+      const t = TIERS[index];
+      document.getElementById('teamSizeValue').textContent = t.size;
+      const badge = document.getElementById('tierBadge');
+      badge.textContent = t.badge;
+      badge.className = 'ml-2 rounded-full px-2.5 py-0.5 text-xs font-semibold border ' + t.badgeClass;
+
+      document.getElementById('tierSlider').value = String(index);
+
+      document.querySelectorAll('.tier-btn').forEach((btn) => {
+        const active = Number(btn.dataset.tier) === index;
+        btn.className = 'tier-btn rounded-lg border px-3 py-1.5 text-xs font-semibold transition ' + (
+          active
+            ? 'border-indigo-600 bg-indigo-600 text-white shadow-sm'
+            : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+        );
+      });
+
+      document.getElementById('pipelineGrid').innerHTML = t.stages.map((s) => `
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-800">${s.name}</span>
+            <span class="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${TONE_MAP[s.tone]}">
+              <span class="h-1.5 w-1.5 rounded-full ${DOT_MAP[s.tone]}"></span>
+              ${s.status}
+            </span>
+          </div>
+          <p class="mt-2 text-xs text-slate-600 leading-relaxed">${s.note}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('breaksList').innerHTML = t.breaks.map((b) =>
+        `<li class="flex gap-2"><span class="font-bold text-rose-600">•</span><span>${b}</span></li>`
+      ).join('');
+
+      document.getElementById('fixesList').innerHTML = t.fixes.map((f) =>
+        `<li class="flex gap-2"><span class="font-bold text-emerald-600">✓</span><span>${f}</span></li>`
+      ).join('');
+
+      document.getElementById('kpiStrip').innerHTML = t.kpis.map((k) => `
+        <div class="rounded-lg bg-slate-50 px-3.5 py-2.5 border border-slate-100">
+          <div class="text-[11px] font-medium uppercase tracking-wide text-slate-500">${k.label}</div>
+          <div class="mt-0.5 text-sm font-semibold text-slate-900">${k.value}</div>
+        </div>
+      `).join('');
+    }
+
+    function setTicketView(view) {
+      const container = document.getElementById('ticketContainer');
+      const before = document.getElementById('beforeCard');
+      const after = document.getElementById('afterCard');
+
+      document.querySelectorAll('.view-btn').forEach((btn) => {
+        const active = btn.dataset.view === view;
+        btn.className = 'view-btn rounded-md px-3 py-1.5 transition ' + (
+          active ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+        );
+      });
+
+      if (view === 'split') {
+        container.className = 'mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2';
+        before.classList.remove('hidden');
+        after.classList.remove('hidden');
+      } else if (view === 'before') {
+        container.className = 'mt-5 grid grid-cols-1 gap-5 max-w-2xl';
+        before.classList.remove('hidden');
+        after.classList.add('hidden');
+      } else {
+        container.className = 'mt-5 grid grid-cols-1 gap-5 max-w-2xl';
+        before.classList.add('hidden');
+        after.classList.remove('hidden');
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2200);
+    }
+
+    function copyTicketTemplate() {
+      const text = [
+        'Severity: [SEV-1 / SEV-2 / SEV-3]',
+        'Category: [Rubric Gap / Edge Case / Tooling / Execution Error]',
+        'Sample / Batch ID: [Reference ID]',
+        'Issue Summary: [1 concise sentence describing observed vs. expected]',
+        'Observed Impact: [Where disagreement or rework appeared]',
+        'Proposed Fix: [Specific tie-breaker, flag, or calibration update]',
+        'Owner & Next Step: [Who approves before next batch release]'
+      ].join('\n');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast('Defect ticket template copied to clipboard'))
+          .catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Defect ticket template copied to clipboard');
+      } catch (e) {
+        showToast('Could not copy automatically — please select text manually');
+      }
+      document.body.removeChild(ta);
+    }
+
+    document.getElementById('tierSlider').addEventListener('input', (e) => {
+      renderTier(Number(e.target.value));
+    });
+
+    document.querySelectorAll('.tier-btn').forEach((btn) => {
+      btn.addEventListener('click', () => renderTier(Number(btn.dataset.tier)));
+    });
+
+    document.querySelectorAll('.view-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setTicketView(btn.dataset.view));
+    });
+
+    document.getElementById('copyTicketBtn').addEventListener('click', copyTicketTemplate);
+
+    // Initial render
+    renderTier(0);
+    setTicketView('split');
+  </script>
+</body>
+</html>
